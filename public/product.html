@@ -60,6 +60,13 @@ if(es){
  const nav=document.querySelectorAll('#site-nav a');['Libros','Aprende y juega','Español','Padres y maestros'].forEach((txt,i)=>{if(nav[i])nav[i].textContent=txt});
  set('header .btn.small','COMPRAR LIBROS');
  document.querySelectorAll('.footerlinks a').forEach((el,i)=>{el.textContent=['Privacidad','Términos','Envíos y devoluciones'][i]||el.textContent});
+ // Keep Spanish readers on the Spanish site: logo, menu, back link, free-page bar and footer.
+ const toEs=h=>{const m=(h||'').match(/^(?:index\.html|\/)?#(.+)$/);return m?'/es/#'+m[1]:h};
+ document.querySelectorAll('header a, #site-nav a, .related a, .free-bar').forEach(a=>{const h=a.getAttribute('href');if(h==='index.html')a.href='/es/';else if(toEs(h)!==h)a.href=toEs(h)});
+ if(back)back.href='/es/#spanish';
+ const fb=document.querySelector('.free-bar');if(fb)fb.innerHTML='🖍️ <b>DIBUJO GRATIS PARA COLOREAR:</b> únete al Squish Squad y te enviaremos por correo una página de Squish Man para imprimir <span>CONSÍGUELO GRATIS →</span>';
+ document.querySelectorAll('.footerlinks a').forEach(el=>{const h=el.getAttribute('href');if(/^(privacy|terms|shipping-returns)\.html$/.test(h))el.href='/es/'+h});
+ const tl=document.querySelector('.topline');if(tl)tl.textContent='GRAN CORAZÓN. PEQUEÑO HÉROE. ¡AVENTURAS SIN FIN!™';
  document.title=displayName+' | Squish Man™';
 }
 const previewSets={
