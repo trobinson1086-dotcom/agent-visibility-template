@@ -1,22 +1,24 @@
-const A='assets/covers/';
+const A='/assets/covers/';
+// The Spanish home page (/es/) sets <html lang="es">: shop words follow it.
+const ES_PAGE=document.documentElement.lang==='es';
 // The shelves come from books.js (one list of every book, its prices and its
 // Stripe links). Each card links to its book page by id: product.html?book=book-1.
 const BOOKS=window.SQUISH_BOOKS||[];
 const SHELVES={english:'english',bonus:'bonusgrid',learning:'learninggrid',spanish:'spanishgrid',color:'colorgrid'};
 const escHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function card(b){
- const es=b.shelf==='spanish', buy=es?'COMPRAR AHORA':'BUY NOW', link=b.paperback||b.checkout;
+ const es=b.shelf==='spanish'||ES_PAGE, buy=es?'COMPRAR AHORA':'BUY NOW', link=b.paperback||b.checkout;
  const name=b.name?`${b.label}: ${b.name}`:b.label;
- const start=b.id==='book-1'?'<span class="start-here">START HERE</span>':'';
- return `<article class="card${start?' card-start':''}"${es?' lang="es"':''}>${start}<img src="${A+'400/'+encodeURI(b.cover)}" srcset="${A+'400/'+encodeURI(b.cover)} 400w, ${A+encodeURI(b.cover)} 900w" sizes="(max-width:600px) 45vw, 240px" width="400" height="549" alt="${escHtml(name)} ${es?'portada':'cover'}" loading="lazy" decoding="async"><h3>${escHtml(name)}</h3><div class="price">${escHtml(b.price)}</div><a class="details" href="product.html?book=${encodeURIComponent(b.id)}">${es?'Ver el interior · Detalles del libro':'Look Inside · Product details'}</a>${link?`<a class="buy-link" href="${escHtml(link)}" target="_blank" rel="noopener">${buy}</a>`:`<button data-placeholder>${buy}</button>`}</article>`;
+ const start=b.id==='book-1'?`<span class="start-here">${ES_PAGE?'EMPIEZA AQUÍ':'START HERE'}</span>`:'';
+ return `<article class="card${start?' card-start':''}"${b.shelf==='spanish'?' lang="es"':''}>${start}<img src="${A+'400/'+encodeURI(b.cover)}" srcset="${A+'400/'+encodeURI(b.cover)} 400w, ${A+encodeURI(b.cover)} 900w" sizes="(max-width:600px) 45vw, 240px" width="400" height="549" alt="${escHtml(name)} ${es?'portada':'cover'}" loading="lazy" decoding="async"><h3>${escHtml(name)}</h3><div class="price">${escHtml(b.price)}</div><a class="details" href="/product.html?book=${encodeURIComponent(b.id)}">${es?'Ver el interior · Detalles del libro':'Look Inside · Product details'}</a>${link?`<a class="buy-link" href="${escHtml(link)}" target="_blank" rel="noopener">${buy}</a>`:`<button data-placeholder>${buy}</button>`}</article>`;
 }
 Object.entries(SHELVES).forEach(([shelf,id])=>{const el=document.getElementById(id);if(el)el.innerHTML=BOOKS.filter(b=>b.shelf===shelf).map(card).join('')});
-document.addEventListener('click',e=>{if(e.target.matches('[data-placeholder]'))alert('Coming soon! To order now, email orders@squishman.com and we will help you.')});
+document.addEventListener('click',e=>{if(e.target.matches('[data-placeholder]'))alert(ES_PAGE?'¡Muy pronto! Para pedirlo ahora, escribe a orders@squishman.com y te ayudamos.':'Coming soon! To order now, email orders@squishman.com and we will help you.')});
 
 const modal=document.getElementById('productModal');
 document.addEventListener('click',e=>{
  const d=e.target.closest('[data-product]');
- if(d){const c=d.closest('.card');document.getElementById('modalCover').src=c.querySelector('img').src;document.getElementById('modalTitle').textContent=c.querySelector('h3').textContent;document.getElementById('modalPrice').textContent=c.querySelector('.price').textContent;const live=c.querySelector('.buy-link');const mb=document.getElementById('modalBuy');if(live){mb.href=live.href;mb.textContent='BUY NOW';mb.target='_blank'}else{mb.removeAttribute('href');mb.textContent='CHECKOUT COMING SOON';mb.removeAttribute('target')}modal.classList.add('open');modal.setAttribute('aria-hidden','false')}
+ if(d){const c=d.closest('.card');document.getElementById('modalCover').src=c.querySelector('img').src;document.getElementById('modalTitle').textContent=c.querySelector('h3').textContent;document.getElementById('modalPrice').textContent=c.querySelector('.price').textContent;const live=c.querySelector('.buy-link');const mb=document.getElementById('modalBuy');if(live){mb.href=live.href;mb.textContent=ES_PAGE?'COMPRAR AHORA':'BUY NOW';mb.target='_blank'}else{mb.removeAttribute('href');mb.textContent=ES_PAGE?'PAGO MUY PRONTO':'CHECKOUT COMING SOON';mb.removeAttribute('target')}modal.classList.add('open');modal.setAttribute('aria-hidden','false')}
  if(e.target.matches('.modalclose')||e.target===modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
 });
 

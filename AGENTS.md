@@ -33,6 +33,13 @@ test/index.test.ts       Worker tests (vitest-pool-workers, via SELF.fetch)
   "Squish live website" Drive folder; don't route it through Vite. The
   explorer entry is `explorer.html` (Vite's only HTML input).
 
+- **Spanish home page (`/es/`)** is generated: `public/es/index.html` is built from
+  `public/index.html` by `python3 scripts/es/build-es.py`, using
+  `scripts/es/home.es.json`. After changing the English home page, rerun it; it
+  stops and lists any English sentence that has no Spanish yet. Shared scripts
+  (`app.js`, `merch.js`, `ref.js`) switch their words when `<html lang="es">`.
+  The Spanish text is a draft until a Spanish reader checks it.
+
 - **`surfaces.ts` is pure.** Render functions take `RenderCtx` and return
   strings/objects. No I/O. This keeps surfaces easy to test and add to.
 - **Enrichment must never hard-fail.** `enrichResource` falls back to

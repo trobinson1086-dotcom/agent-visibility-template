@@ -29,7 +29,7 @@
     if(document.getElementById('squish-ref'))return;
     var d=document.createElement('div');d.id='squish-ref';d.setAttribute('role','status');
     d.style.cssText='background:#07347d;color:#fff;text-align:center;padding:10px 14px;font:700 14px/1.4 Arial,sans-serif';
-    d.innerHTML='🎁 A friend shared Squish Man with you: <span style="color:#ffd632">'+pct+'% off your first order</span> is applied at checkout. Code <b></b>';
+    d.innerHTML=document.documentElement.lang==='es'?'🎁 Un amigo te compartió Squish Man: <span style="color:#ffd632">'+pct+'% de descuento en tu primer pedido</span> se aplica al pagar. Código <b></b>':'🎁 A friend shared Squish Man with you: <span style="color:#ffd632">'+pct+'% off your first order</span> is applied at checkout. Code <b></b>';
     d.querySelector('b').textContent=code;
     document.body.insertBefore(d,document.body.firstChild);
   }

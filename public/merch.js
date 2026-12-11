@@ -3,7 +3,10 @@
 // shop is open ("preview" shows it only at ?shop=preview). Book checkout lives
 // in app.js and is untouched.
 (function(){
-const M='assets/merch/';
+const M='/assets/merch/';
+// Spanish home page (/es/): the shop's buttons and labels are in Spanish.
+// Product names, descriptions and photo descriptions stay English for now.
+const ES=document.documentElement.lang==='es',L=(en,es)=>ES?es:en;
 // One image asset: base name, full-size and 720w dimensions (sw=0: one size).
 const img=(name,w,h,sw,sh,alt)=>({name,w,h,sw,sh,alt});
 // Combined collection sheets show white, pink and royal blue side by side in
@@ -38,7 +41,7 @@ const bundles=img('squish-man-gift-bundles',1400,558,720,287,'Squish Man gift se
 // plush and gift sets need other suppliers; the rest are unconfirmed in Printful.
 const one=(label,i)=>[[label,'',i]];
 const categories=[
- {id:'merch-apparel',photos:[{img:'lifestyle-family-tees-posters',alt:'A dad and two kids in matching Squish Man and Pudy tees reading a Squish Man book together, with white, pink and blue Maple Hollow posters on the wall'},{img:'lifestyle-kids-girl-tee',alt:'A smiling girl in the white Squish Squad Kids’ T-Shirt with Squish Man and Pudy and The Amazing Adventures of Squish Man banner on the front'}],title:'Apparel',blurb:'Squish Man and Pudy, ready to wear.',items:[
+ {id:'merch-apparel',photos:[{img:'lifestyle-family-tees-posters',alt:'A dad and two kids in matching Squish Man and Pudy tees reading a Squish Man book together, with white, pink and blue Maple Hollow posters on the wall'},{img:'lifestyle-kids-girl-tee',alt:'A smiling girl in the white Squish Squad Kids’ T-Shirt with Squish Man and Pudy and The Amazing Adventures of Squish Man banner on the front'}],title:L('Apparel','Ropa'),blurb:L('Squish Man and Pudy, ready to wear.','Squish Man y Pudy, listos para usar.'),items:[
   {name:'Squish Squad T-Shirt',desc:'Squish Man in his gold crown and royal-blue cape poses with best friend Pudy on the front, framed by stars, paw prints and The Amazing Adventures of Squish Man banner. The back keeps it simple with a gold crown, the SQUISHMAN wordmark and a paw print.',colors:[['White','#ffffff',tee.white],['Pink','#f59ac4',tee.pink],['Royal Blue','#1747d8',tee.blue]]},
   {name:'Squish Squad Kids’ T-Shirts',hidden:true,desc:'Kids’ tees.',colors:[]},
   {name:'Squish Squad Girls’ T-Shirts',hidden:true,desc:'Girls’ tees.',colors:[]},
@@ -55,7 +58,7 @@ const categories=[
   {name:'Squish Squad Toddler T-Shirts',hidden:true,desc:'Toddler tees.',colors:[]},
   {name:'Squish Squad Pajama Sets',hidden:true,desc:'Bedtime in Maple Hollow: a long-sleeve top with Squish Man and Pudy on the front and the crown and wordmark on the back, paired with pants covered in Squish Man and Pudy faces, gold crowns, stars and paw prints.',sheet:true,shown:TRIO,colors:one('Collection',sheet('squish-squad-pajama-sets',722,371,'Squish Man pajama sets in white, pink and royal blue: long-sleeve tops with Squish Man and Pudy on the front and a crown, SQUISHMAN wordmark and paw print on the back, with matching pants patterned with character faces, crowns, stars and paws'))}
  ]},
- {id:'merch-school',photos:[{img:'lifestyle-totes-caps',alt:'A family at a picnic in Squish Man caps, holding white, pink and royal-blue Squish Man tote bags'}],title:'School & Adventures',blurb:'Gear for the walk to Maple Hollow School and beyond.',items:[
+ {id:'merch-school',photos:[{img:'lifestyle-totes-caps',alt:'A family at a picnic in Squish Man caps, holding white, pink and royal-blue Squish Man tote bags'}],title:L('School & Adventures','Escuela y aventuras'),blurb:L('Gear for the walk to Maple Hollow School and beyond.','Para ir a la escuela de Maple Hollow y mucho más.'),items:[
   {name:'Squish Squad Backpacks',hidden:true,desc:'Squish Man and Pudy lead the way on the front, with a rainbow SQUISHMAN wordmark on the front pocket, navy straps and mesh side pockets.',sheet:true,shown:TRIO,colors:one('Collection',sheet('squish-squad-backpacks',798,410,'Squish Man backpacks in white, pink and royal blue with Squish Man and Pudy artwork, a rainbow SQUISHMAN wordmark on the front pocket, navy straps and mesh side pockets, shown from the front, back and side'))},
   {name:'Squish Squad Lunch Boxes',hidden:true,desc:'A zip-around lunch box with full-color Squish Man and Pudy artwork, navy trim and a carry handle. Open it up to find a silver lining inside.',sheet:true,shown:TRIO,colors:one('Collection',sheet('squish-squad-lunch-boxes',764,393,'Squish Man lunch boxes in white, pink and royal blue with Squish Man and Pudy artwork and navy trim, shown from the front, back and open with a silver lining'))},
   {name:'Squish Squad Water Bottles',desc:'Squish Man and Pudy wrap around the front, with the crown, wordmark and “Big Heart. Tiny Hero. Endless Adventures!” on the back. Topped with a navy flip-straw lid and carry loop.',sheet:true,shown:TRIO,colors:one('Collection',sheet('squish-squad-water-bottles',771,397,'Squish Man water bottles in white, pink and royal blue with Squish Man and Pudy artwork on the front, the crown, wordmark and slogan on the back, and a navy flip-straw lid'))},
@@ -67,7 +70,7 @@ const categories=[
   {name:'Squish Squad Beanies',hidden:true,desc:'Beanies.',colors:[]},
   {name:'Squish Squad Tote Bags',desc:'Roomy totes with navy handles and base, showing Squish Man and Pudy with the series banner on the front and the crown, wordmark and paw print on the back.',sheet:true,shown:TRIO,colors:one('Collection',sheet('squish-squad-tote-bags',777,400,'Squish Man tote bags in white, pink and royal blue with navy handles and base, Squish Man and Pudy artwork on the front and the crown, wordmark and paw print on the back'))}
  ]},
- {id:'merch-cozy',photos:[{img:'lifestyle-gift-sets',alt:'A family opening Squish Man gift boxes with a Squish Man plush, a Pudy plush, a pink star-and-paw blanket and a royal-blue backpack set'}],title:'Cozy Collection',blurb:'Soft and snuggly for storytime and bedtime.',items:[
+ {id:'merch-cozy',photos:[{img:'lifestyle-gift-sets',alt:'A family opening Squish Man gift boxes with a Squish Man plush, a Pudy plush, a pink star-and-paw blanket and a royal-blue backpack set'}],title:L('Cozy Collection','Colección acogedora'),blurb:L('Soft and snuggly for storytime and bedtime.','Suave y calientito para la hora del cuento y de dormir.'),items:[
   {name:'Pudy Plush',hidden:true,desc:'Squish Man’s bigger best friend as a huggable plush: fluffy brown fur, a tan muzzle and paws, floppy ears and her royal-blue collar with a gold paw and the name PUDY. Even her short stub tail made it in.',colors:[['Brown with blue collar','#6b3a1e',pudy]],extra:[pudyDetail]},
   {name:'Squish Man Plush',hidden:true,desc:'The brave little hero himself: a fluffy cream Chihuahua plush with his gold crown, royal-blue cape covered in gold stars and a gold paw medallion.',colors:[['Cream with royal-blue cape','#f3e6cf',squish]],extra:[squishDetail]},
   {name:'Squish Squad Blankets',desc:'A cuddly blanket with Squish Man and Pudy in the middle, a border of stars and paw prints, “Big Heart. Tiny Hero. Endless Adventures!” below, and a soft cream reverse side.',sheet:true,shown:TRIO,colors:one('Collection',sheet('squish-squad-blankets',765,393,'Squish Man blankets in white, pink and royal blue with Squish Man and Pudy artwork, star and paw borders and the series slogan, shown with the cream reverse side and folded'))},
@@ -75,7 +78,7 @@ const categories=[
   {name:'Squish Squad Color Pillows',hidden:true,desc:'Square color pillows.',colors:[]},
   {name:'Storybook Lumbar Pillows',hidden:true,desc:'Storybook lumbar pillows.',colors:[]}
  ]},
- {id:'merch-gifts',photos:[{img:'lifestyle-stickers-bookmarks',alt:'Kids and a mom with Squish Man sticker sheets and bookmarks at a table with storybooks'},{img:'lifestyle-pin-sets',alt:'A mom and daughter with Squish Man enamel pin sets on white, pink and blue cards, and pins on a jacket and a backpack'}],title:'Gifts & Activities',blurb:'Creative extras for every young adventurer.',items:[
+ {id:'merch-gifts',photos:[{img:'lifestyle-stickers-bookmarks',alt:'Kids and a mom with Squish Man sticker sheets and bookmarks at a table with storybooks'},{img:'lifestyle-pin-sets',alt:'A mom and daughter with Squish Man enamel pin sets on white, pink and blue cards, and pins on a jacket and a backpack'}],title:L('Gifts & Activities','Regalos y actividades'),blurb:L('Creative extras for every young adventurer.','Extras creativos para cada pequeño aventurero.'),items:[
   {key:'bundles',name:'Squish Man Gift Sets',hidden:true,desc:'Three gift-box designs in one collection. The Squish Squad Starter Pack pairs a Squish Man plush with a book, bookmark and sticker sheet. The Bedtime Adventure Set brings a Pudy plush, a pink Squish Man and Pudy blanket, a book and a bookmark. The Back-to-School Set packs a royal-blue character backpack, lunch box and water bottle.',sheet:true,wide:true,shown:'Full design sheet shown',colors:one('Collection',bundles)},
   {name:'Squish Squad Bookmarks',hidden:true,desc:'Squish Man and Pudy on the front; on the back, a crown, paw print and the reminder “Every page is an adventure! Keep reading. Keep dreaming. Keep being kind.”',sheet:true,shown:TRIO,colors:one('Collection',sheet('squish-squad-bookmarks',776,399,'Squish Man bookmarks in white, pink and royal blue: Squish Man and Pudy on the front and Every page is an adventure! Keep reading. Keep dreaming. Keep being kind. on the back'))},
   {name:'Squish Squad Sticker Packs',desc:'A sheet of Squish Man, Pudy, crown, paw print and “Squish Squad” stickers, ready to peel and share.',sheet:true,shown:TRIO,colors:one('Collection',sheet('squish-squad-sticker-packs',793,408,'Squish Man sticker sheets in white, pink and royal blue with Squish Man, Pudy, crown, paw print and Squish Squad stickers, shown with the packaging and a peeling paw sticker'))},
@@ -208,14 +211,14 @@ function card(p){
 function cardHtml(p,n){
  const [first]=p.colors,[src,w,h]=small(first[2]),m=p.shop;
  const multi=p.colors.length>1;
- const swatches=multi?`<div class="merch-colors" role="group" aria-label="${esc(p.name)} color">${p.colors.map((c,i)=>`<button type="button" class="merch-swatch" data-merch="${n}" data-color="${i}" aria-pressed="${i===0}" style="--sw:${c[1]}"><span class="merch-dot" aria-hidden="true"></span>${esc(c[0])}</button>`).join('')}</div>`:'';
- const shown=p.shown||`Shown in ${esc(first[0].toLowerCase())}`;
+ const swatches=multi?`<div class="merch-colors" role="group" aria-label="${esc(p.name)} ${L('color','color')}">${p.colors.map((c,i)=>`<button type="button" class="merch-swatch" data-merch="${n}" data-color="${i}" aria-pressed="${i===0}" style="--sw:${c[1]}"><span class="merch-dot" aria-hidden="true"></span>${esc(c[0])}</button>`).join('')}</div>`:'';
+ const shown=p.shown||`${L('Shown in','Se muestra en')} ${esc(first[0].toLowerCase())}`;
  return `<article class="merch-card${p.wide?' merch-card-wide':''}" id="merch-item-${n}">
  <div class="merch-art"><img src="${src}" srcset="${srcset(first[2])}" sizes="(max-width:700px) 92vw, ${p.wide?'1100px':'560px'}" width="${w}" height="${h}" alt="${esc(first[2].alt)}" loading="lazy" decoding="async"></div>
- <div class="merch-body"><span class="merch-badge">${m?'NOW AVAILABLE':'COMING SOON'}</span><h4>${esc(p.name)}</h4><p>${esc(p.desc)}</p>
+ <div class="merch-body"><span class="merch-badge">${m?L('NOW AVAILABLE','YA DISPONIBLE'):L('COMING SOON','MUY PRONTO')}</span><h4>${esc(p.name)}</h4><p>${esc(p.desc)}</p>
  ${swatches}<p class="merch-shown" aria-live="polite">${esc(shown)}</p>
- ${m?buyHtml(p,n):`<dl class="merch-facts"><div><dt>Price</dt><dd>To be announced</dd></div><div><dt>Sizes &amp; materials</dt><dd>To be announced</dd></div></dl>
- <div class="merch-actions"><button type="button" class="merch-explore" data-gallery="${n}" aria-label="Explore the design: ${esc(p.name)}">EXPLORE THE DESIGN</button><button type="button" class="merch-checkout" disabled aria-label="Checkout coming soon: ${esc(p.name)}">CHECKOUT COMING SOON</button></div>`}</div>
+ ${m?buyHtml(p,n):`<dl class="merch-facts"><div><dt>${L('Price','Precio')}</dt><dd>${L('To be announced','Por anunciar')}</dd></div><div><dt>${L('Sizes &amp; materials','Tallas y materiales')}</dt><dd>${L('To be announced','Por anunciar')}</dd></div></dl>
+ <div class="merch-actions"><button type="button" class="merch-explore" data-gallery="${n}" aria-label="${L('Explore the design','Ver el diseño')}: ${esc(p.name)}">${L('EXPLORE THE DESIGN','VER EL DISEÑO')}</button><button type="button" class="merch-checkout" disabled aria-label="${L('Checkout coming soon','Pago muy pronto')}: ${esc(p.name)}">${L('CHECKOUT COMING SOON','PAGO MUY PRONTO')}</button></div>`}</div>
 </article>`;
 }
 const opts=(a,f)=>a.map(v=>`<option value="${esc(v)}">${esc(f(v))}</option>`).join('');
@@ -224,15 +227,15 @@ const colorSizes=p=>p.shop.colors[p.active||0].sizes;
 const where=(m,d)=>m.key==='HAT'?'front + back':m.key==='DADHAT'?'front':['STICKER','POSTER','PUZZLE','BOTTLE','PILLOW','COLORPILLOW','LUMBAR','BLANKET','SOCKS','BACKPACK','DRAWSTRING','NOTEBOOK','LEGGINGS','BEANIE','ORNAMENT'].includes(m.key)?'':TWO_SIDED.has(d.key)?(m.key==='MUG'?'both sides':'front + back'):(m.key==='MUG'?'one side':'front only');
 function buyHtml(p,n){
  const m=p.shop,size=colorSizes(p)[0],one=m.sizes.length===1;
- return `${m.designs.length>1?`<p class="merch-design-note">${m.designs.length} designs to choose from</p>`:''}${m.designs.length>MAX_DESIGN_BUTTONS?`<label class="merch-design-list">Design <select class="merch-design-select" data-merch="${n}">${m.designs.map((d,i)=>`<option value="${i}"${i===(p.design||0)?' selected':''}>${esc(DESIGN_TITLE[d.key]||d.label)}</option>`).join('')}</select></label>`:''}<div class="merch-designs"${m.designs.length>MAX_DESIGN_BUTTONS||m.designs.length===1?' hidden':''} role="group" aria-label="${esc(p.name)} design">${m.designs.map((d,i)=>`<button type="button" class="merch-design" data-merch="${n}" data-design="${i}" aria-pressed="${i===(p.design||0)}"><b>${esc(DESIGN_TITLE[d.key]||d.label)}</b><span>${where(m,d)?`${esc(where(m,d))} · `:''}${['STICKER','POSTER','PUZZLE','PILLOW','COLORPILLOW','BLANKET'].includes(m.key)?'from ':''}${money(d.priceCents)}</span></button>`).join('')}</div>
- <dl class="merch-facts"><div><dt>Price</dt><dd class="merch-price">${money(unit(p,size))}</dd></div><div><dt>Sizes &amp; materials</dt><dd>${esc(p.facts)}</dd></div></dl>
- <div class="merch-buy">${one?'':`<label>Size <select class="merch-size" data-merch="${n}">${opts(colorSizes(p),v=>sizeLabel(m,v))}</select></label>`}<label>Quantity <select class="merch-qty" data-merch="${n}">${opts(Array.from({length:m.maxQuantity},(_,i)=>String(i+1)),v=>v)}</select></label></div>
- <p class="merch-ship">Shipping ${money(m.shipping.firstCents)}${m.shipping.additionalCents?`, plus ${money(m.shipping.additionalCents)} for each extra item`:''} · US only · printed to order, ships in about 1–2 weeks</p>
- <div class="merch-actions"><button type="button" class="merch-explore" data-gallery="${n}" aria-label="See photos: ${esc(p.name)}">SEE PHOTOS</button><button type="button" class="merch-buy-now" data-buy="${n}" aria-label="Buy now: ${esc(p.name)}">BUY NOW</button></div>
+ return `${m.designs.length>1?`<p class="merch-design-note">${m.designs.length} ${L('designs to choose from','diseños para elegir')}</p>`:''}${m.designs.length>MAX_DESIGN_BUTTONS?`<label class="merch-design-list">${L('Design','Diseño')} <select class="merch-design-select" data-merch="${n}">${m.designs.map((d,i)=>`<option value="${i}"${i===(p.design||0)?' selected':''}>${esc(DESIGN_TITLE[d.key]||d.label)}</option>`).join('')}</select></label>`:''}<div class="merch-designs"${m.designs.length>MAX_DESIGN_BUTTONS||m.designs.length===1?' hidden':''} role="group" aria-label="${esc(p.name)} ${L('design','diseño')}">${m.designs.map((d,i)=>`<button type="button" class="merch-design" data-merch="${n}" data-design="${i}" aria-pressed="${i===(p.design||0)}"><b>${esc(DESIGN_TITLE[d.key]||d.label)}</b><span>${where(m,d)?`${esc(where(m,d))} · `:''}${['STICKER','POSTER','PUZZLE','PILLOW','COLORPILLOW','BLANKET'].includes(m.key)?L('from ','desde '):''}${money(d.priceCents)}</span></button>`).join('')}</div>
+ <dl class="merch-facts"><div><dt>${L('Price','Precio')}</dt><dd class="merch-price">${money(unit(p,size))}</dd></div><div><dt>${L('Sizes &amp; materials','Tallas y materiales')}</dt><dd>${esc(p.facts)}</dd></div></dl>
+ <div class="merch-buy">${one?'':`<label>${L('Size','Talla')} <select class="merch-size" data-merch="${n}">${opts(colorSizes(p),v=>sizeLabel(m,v))}</select></label>`}<label>${L('Quantity','Cantidad')} <select class="merch-qty" data-merch="${n}">${opts(Array.from({length:m.maxQuantity},(_,i)=>String(i+1)),v=>v)}</select></label></div>
+ <p class="merch-ship">${L('Shipping','Envío')} ${money(m.shipping.firstCents)}${m.shipping.additionalCents?L(`, plus ${money(m.shipping.additionalCents)} for each extra item`,`, más ${money(m.shipping.additionalCents)} por cada artículo extra`):''} · ${L('US only · printed to order, ships in about 1–2 weeks','solo EE. UU. · se imprime por pedido y se envía en 1 a 2 semanas aproximadamente')}</p>
+ <div class="merch-actions"><button type="button" class="merch-explore" data-gallery="${n}" aria-label="${L('See photos','Ver fotos')}: ${esc(p.name)}">${L('SEE PHOTOS','VER FOTOS')}</button><button type="button" class="merch-buy-now" data-buy="${n}" aria-label="${L('Buy now','Comprar ahora')}: ${esc(p.name)}">${L('BUY NOW','COMPRAR AHORA')}</button></div>
  <p class="merch-error" role="alert" hidden></p>`;
 }
 // Lifestyle photos of the collection, shown under each category heading.
-const lifestyle=c=>c.photos?`<div class="merch-lifestyle${c.photos.length>1?' merch-lifestyle-two':''}">${c.photos.map(f=>`<img src="assets/merch/${f.img}-768.webp" srcset="assets/merch/${f.img}-768.webp 768w, assets/merch/${f.img}.webp 1536w" sizes="(max-width:700px) 92vw, ${c.photos.length>1?'620px':'1240px'}" width="1536" height="1024" alt="${esc(f.alt)}" loading="lazy" decoding="async">`).join('')}</div>`:'';
+const lifestyle=c=>c.photos?`<div class="merch-lifestyle${c.photos.length>1?' merch-lifestyle-two':''}">${c.photos.map(f=>`<img src="${M}${f.img}-768.webp" srcset="${M}${f.img}-768.webp 768w, ${M}${f.img}.webp 1536w" sizes="(max-width:700px) 92vw, ${c.photos.length>1?'620px':'1240px'}" width="1536" height="1024" alt="${esc(f.alt)}" loading="lazy" decoding="async">`).join('')}</div>`:'';
 const root=document.getElementById('merchCategories');
 if(!root)return;
 root.innerHTML=categories.map(c=>`<section class="merch-cat" id="${c.id}" aria-labelledby="${c.id}-h"><div class="merch-cat-head"><h3 id="${c.id}-h">${esc(c.title)}</h3><p>${esc(c.blurb)}</p></div>${lifestyle(c)}<div class="merch-grid">${c.items.filter(p=>!p.hidden).map(card).join('')}</div></section>`).join('');
@@ -242,7 +245,7 @@ root.innerHTML=categories.map(c=>`<section class="merch-cat" id="${c.id}" aria-l
 const params=new URLSearchParams(location.search);
 if(params.get('shop')==='thanks'){
  const t=document.createElement('div');t.className='merch-thanks';t.setAttribute('role','status');
- t.innerHTML='<b>Thank you! Your Squish Squad order is confirmed.</b><span>It is printed just for you and usually ships within 1–2 weeks. Questions? Email <a href="mailto:orders@squishman.com">orders@squishman.com</a>.</span>';
+ t.innerHTML=ES?'<b>¡Gracias! Tu pedido del Squish Squad está confirmado.</b><span>Se imprime solo para ti y normalmente se envía en 1 a 2 semanas. ¿Preguntas? Escribe a <a href="mailto:orders@squishman.com">orders@squishman.com</a>.</span>':'<b>Thank you! Your Squish Squad order is confirmed.</b><span>It is printed just for you and usually ships within 1–2 weeks. Questions? Email <a href="mailto:orders@squishman.com">orders@squishman.com</a>.</span>';
  root.before(t);
 }
 root.classList.add('merch-loading');
@@ -293,14 +296,14 @@ root.addEventListener('click',async e=>{
  const p=products[+b.dataset.buy],cardEl=b.closest('.merch-card'),err=cardEl.querySelector('.merch-error');
  const size=cardEl.querySelector('.merch-size')?.value||p.shop.sizes[0];
  const quantity=+cardEl.querySelector('.merch-qty').value;
- err.hidden=true;b.disabled=true;b.textContent='ONE MOMENT…';
+ err.hidden=true;b.disabled=true;b.textContent=L('ONE MOMENT…','UN MOMENTO…');
  try{
   const r=await fetch('/api/merch/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({product:p.shop.key,design:design(p).key,color:p.colors[p.active||0][0],size,quantity})});
   const j=await r.json().catch(()=>({}));
   if(r.ok&&j.url){location.href=j.url;return}
-  throw new Error(j.error||'Checkout is unavailable right now. Please try again.');
+  throw new Error(ES?'El pago no está disponible en este momento. Inténtalo de nuevo.':(j.error||'Checkout is unavailable right now. Please try again.'));
  }catch(x){
-  err.textContent=x.message;err.hidden=false;b.disabled=false;b.textContent='BUY NOW';
+  err.textContent=x.message;err.hidden=false;b.disabled=false;b.textContent=L('BUY NOW','COMPRAR AHORA');
  }
 });
 
@@ -310,7 +313,7 @@ root.addEventListener('click',e=>{
  const p=products[+b.dataset.merch],c=p.colors[+b.dataset.color],cardEl=b.closest('.merch-card'),im=cardEl.querySelector('.merch-art img'),[src,w,h]=small(c[2]);
  im.src=src;im.srcset=srcset(c[2]);im.width=w;im.height=h;im.alt=c[2].alt;
  cardEl.querySelectorAll('.merch-swatch').forEach(s=>s.setAttribute('aria-pressed',String(s===b)));
- cardEl.querySelector('.merch-shown').textContent='Shown in '+c[0].toLowerCase();
+ cardEl.querySelector('.merch-shown').textContent=L('Shown in ','Se muestra en ')+c[0].toLowerCase();
  p.active=+b.dataset.color;
  const sizeSel=p.shop&&cardEl.querySelector('.merch-size');
  if(sizeSel){ // keep the chosen size if this color has it
@@ -328,7 +331,7 @@ let slides=[],at=0,opener=null;
 function show(i){
  at=(i+slides.length)%slides.length;const s=slides[at];
  gImg.src=`${M}${s.img.name}.webp`;gImg.width=s.img.w;gImg.height=s.img.h;gImg.alt=s.img.alt;
- gCap.textContent=s.label;gCount.textContent=slides.length>1?`Image ${at+1} of ${slides.length}`:'';
+ gCap.textContent=s.label;gCount.textContent=slides.length>1?L(`Image ${at+1} of ${slides.length}`,`Imagen ${at+1} de ${slides.length}`):'';
  gPrev.hidden=gNext.hidden=slides.length<2;
 }
 function open(p,from){
