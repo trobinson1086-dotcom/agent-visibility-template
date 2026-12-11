@@ -136,6 +136,42 @@ open(os.path.join(ROOT, "public", "merch-es.js"), "w", encoding="utf-8").write(
 assert "<script src='/merch.js'></script>" in page
 page = page.replace("<script src='/merch.js'></script>", "<script src='/merch-es.js'></script><script src='/merch.js'></script>", 1)
 
+# 7. Policy pages: /es/privacy.html, /es/terms.html, /es/shipping-returns.html.
+#    The Spanish text is in scripts/es/policies/<page>.html (hand-translated).
+#    Each says which English version it translates; if the English page's
+#    "Last updated" date changes, the build stops until the Spanish is updated.
+POLICIES = {"privacy.html": ("Política de privacidad | Squish Man", "November 19, 2026"),
+            "terms.html": ("Términos de uso | Squish Man", "October 26, 2026"),
+            "shipping-returns.html": ("Envíos y devoluciones | Squish Man", "October 26, 2026")}
+for name, (title, date) in POLICIES.items():
+    en = open(os.path.join(ROOT, "public", name), encoding="utf-8").read()
+    if f"Last updated {date}" not in en:
+        print(f"public/{name} changed (no longer 'Last updated {date}'): update scripts/es/policies/{name} and POLICIES")
+        sys.exit(1)
+    es_body = open(os.path.join(ROOT, "scripts", "es", "policies", name), encoding="utf-8").read().strip()
+    head, rest = en.split("<body", 1)
+    head = head.replace("<html>", "<html lang='es'>", 1)
+    head = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", head, count=1)
+    head = head.replace("href='style.css'", "href='/style.css'")
+    head = head.replace("</head>", f"<link rel='canonical' href='https://squishman.com/es/{name}'>"
+                        f"<link rel='alternate' hreflang='en' href='https://squishman.com/{name}'>"
+                        f"<link rel='alternate' hreflang='es' href='https://squishman.com/es/{name}'></head>", 1)
+    m = re.search(r"<section class='policy'>.*?</section>", rest, flags=re.S)
+    assert m, name
+    section = ("<section class='policy'>" + es_body +
+               "<p><a href='/es/'>← Volver a SquishMan.com en español</a></p></section>")
+    rest = rest.replace(m.group(0), section, 1)
+    rest = rest.replace("<a href='index.html' aria-label='Squish Man home'><img src='assets/",
+                        "<a href='/es/' aria-label='Inicio de Squish Man'><img src='/assets/", 1)
+    assert "aria-label='Inicio de Squish Man'" in rest, name
+    out = ("<!doctype html><!-- Generated from ../" + name + " + scripts/es/policies/" + name +
+           " by scripts/es/build-es.py; don't edit by hand. -->\n" + head[len("<!doctype html>"):] + "<body" + rest)
+    open(os.path.join(ROOT, "public", "es", name), "w", encoding="utf-8").write(out)
+
+# The Spanish home page links to the Spanish policies.
+for name in POLICIES:
+    page = page.replace(f"href='/{name}'", f"href='/es/{name}'")
+
 header = ("<!-- Generated from ../index.html by scripts/es/build-es.py. Edit the English page or "
           "scripts/es/home.es.json and rerun the script; don't edit this file by hand. -->\n")
 page = page.replace("<!doctype html>", "<!doctype html>" + header, 1)

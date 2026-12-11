@@ -41,6 +41,9 @@ test/index.test.ts       Worker tests (vitest-pool-workers, via SELF.fetch)
   Shop product words live in `scripts/es/merch.es.json`; the script writes
   `public/merch-es.js` (loaded only by `/es/`) and fails if a product in
   `merch.js` has no Spanish.
+  Spanish Privacy, Terms and Shipping pages (`/es/privacy.html` etc.) come from
+  `scripts/es/policies/`; the build stops if an English policy's "Last
+  updated" date changes, so the Spanish never falls behind silently.
   The Spanish text is a draft until a Spanish reader checks it.
 
 - **`surfaces.ts` is pure.** Render functions take `RenderCtx` and return
