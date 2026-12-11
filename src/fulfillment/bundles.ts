@@ -68,7 +68,12 @@ export function bundlePrice(bundle: Bundle, now: Date = new Date()): { unitCents
 }
 
 /** Pages a buyer may come back to after leaving a bundle checkout; anything else goes home. */
-const RETURN_PAGES: Record<string, string> = { "story-collection": "/story-collection.html", "signed-edition": "/story-collection.html" };
+const RETURN_PAGES: Record<string, string> = {
+	"story-collection": "/story-collection.html",
+	"signed-edition": "/story-collection.html",
+	// The Spanish home page: buyers come back to it, and Stripe checkout opens in Spanish.
+	es: "/es/",
+};
 
 export function bundleByKey(key: string | null | undefined): Bundle | undefined {
 	return BUNDLES.find((b) => b.key === key);
@@ -132,8 +137,9 @@ export async function createBundleCheckout(
 			...(promotionCodeId ? { "discounts[0][promotion_code]": promotionCodeId } : { allow_promotion_codes: "true" }),
 			"metadata[bundle]": bundle.key,
 			"metadata[price]": price.onSale ? "sale" : "regular",
-			success_url: back === "/" ? `${origin}/?order=thanks#collections` : `${origin}${back}?order=thanks${bundle.signed ? "&signed=1" : ""}`,
-			cancel_url: back === "/" ? `${origin}/#collections` : `${origin}${back}`,
+			...(back === "/es/" ? { locale: "es" } : {}),
+			success_url: back.endsWith("/") ? `${origin}${back}?order=thanks#collections` : `${origin}${back}?order=thanks${bundle.signed ? "&signed=1" : ""}`,
+			cancel_url: back.endsWith("/") ? `${origin}${back}#collections` : `${origin}${back}`,
 		});
 		log("checkout_created", { bundle: bundle.key, sale: price.onSale });
 		return { status: 303, url: s.url };

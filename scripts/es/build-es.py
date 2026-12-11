@@ -168,6 +168,10 @@ for name, (title, date) in POLICIES.items():
            " by scripts/es/build-es.py; don't edit by hand. -->\n" + head[len("<!doctype html>"):] + "<body" + rest)
     open(os.path.join(ROOT, "public", "es", name), "w", encoding="utf-8").write(out)
 
+# Collection checkouts bring Spanish buyers back here, with Stripe in Spanish.
+page = re.sub(r"(/api/bundle/checkout\?bundle=[A-Z0-9-]+)'", r"\1&from=es'", page)
+assert "&from=es'" in page
+
 # The Spanish home page links to the Spanish policies.
 for name in POLICIES:
     page = page.replace(f"href='/{name}'", f"href='/es/{name}'")

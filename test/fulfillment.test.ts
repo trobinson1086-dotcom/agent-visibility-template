@@ -1103,6 +1103,21 @@ describe("merch checkout", () => {
 		expect(f.get("metadata[merch_sku]")).toBe("HOODIE|Pink|2XL|FULL");
 		expect(f.get("allow_promotion_codes")).toBe("true");
 		expect(f.get("success_url")).toBe("https://squishman.com/?shop=thanks#merch");
+		expect(f.get("locale")).toBeNull();
+	});
+
+	it("sends a Spanish-page buyer to a Spanish checkout and back to /es/", async () => {
+		const { createMerchCheckout } = await import("../src/fulfillment/merch-service");
+		const before = stripeCreates.length;
+		await createMerchCheckout(
+			sandboxEnv({ MERCH_CHECKOUT: "on" }),
+			{ product: "TEE", color: "Black", size: "M", lang: "es" },
+			"https://squishman.com",
+		);
+		const f = stripeCreates[before];
+		expect(f.get("locale")).toBe("es");
+		expect(f.get("success_url")).toBe("https://squishman.com/es/?shop=thanks#merch");
+		expect(f.get("cancel_url")).toBe("https://squishman.com/es/#merch");
 	});
 
 	it("serves the shop page its prices and colors, with checkout closed by default", async () => {
@@ -2208,6 +2223,17 @@ describe("book collections", () => {
 		before = stripeCreates.length;
 		await createBundleCheckout(sandboxEnv(), "EN-STORY-SET", "https://squishman.com", "https://evil.example");
 		expect(stripeCreates[before].get("cancel_url")).toBe("https://squishman.com/#collections");
+		expect(stripeCreates[before].get("locale")).toBeNull();
+	});
+
+	it("sends a Spanish-page buyer to a Spanish checkout and back to /es/", async () => {
+		const { createBundleCheckout } = await import("../src/fulfillment/bundles");
+		const before = stripeCreates.length;
+		await createBundleCheckout(sandboxEnv(), "ES-LEARNING-SET", "https://squishman.com", "es");
+		const f = stripeCreates[before];
+		expect(f.get("locale")).toBe("es");
+		expect(f.get("success_url")).toBe("https://squishman.com/es/?order=thanks#collections");
+		expect(f.get("cancel_url")).toBe("https://squishman.com/es/#collections");
 	});
 
 	it("records a paid Story Collection as the five story paperbacks", async () => {

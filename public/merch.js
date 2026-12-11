@@ -300,7 +300,7 @@ root.addEventListener('click',async e=>{
  const quantity=+cardEl.querySelector('.merch-qty').value;
  err.hidden=true;b.disabled=true;b.textContent=L('ONE MOMENT…','UN MOMENTO…');
  try{
-  const r=await fetch('/api/merch/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({product:p.shop.key,design:design(p).key,color:p.colors[p.active||0][0],size,quantity})});
+  const r=await fetch('/api/merch/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({product:p.shop.key,design:design(p).key,color:p.colors[p.active||0][0],size,quantity,...(ES?{lang:'es'}:{})})});
   const j=await r.json().catch(()=>({}));
   if(r.ok&&j.url){location.href=j.url;return}
   throw new Error(ES?'El pago no está disponible en este momento. Inténtalo de nuevo.':(j.error||'Checkout is unavailable right now. Please try again.'));

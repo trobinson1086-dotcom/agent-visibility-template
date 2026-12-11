@@ -89,6 +89,8 @@ export interface CheckoutRequest {
 	color?: unknown;
 	size?: unknown;
 	quantity?: unknown;
+	/** "es" from the Spanish home page (/es/): Spanish checkout, and back to /es/. */
+	lang?: unknown;
 }
 
 /** Create a Stripe Checkout Session for one merch item (any quantity up to 10). */
@@ -110,6 +112,7 @@ export async function createMerchCheckout(
 		return { status: 400, body: { error: "Please choose a product, design, color, size and quantity." } };
 	}
 	const p = sel.product;
+	const home = req.lang === "es" ? "/es/" : "/";
 	try {
 		const s = await createCheckoutSession(env.STRIPE_SECRET_KEY, {
 			mode: "payment",
@@ -130,8 +133,9 @@ export async function createMerchCheckout(
 			"shipping_options[0][shipping_rate_data][delivery_estimate][maximum][unit]": "business_day",
 			"shipping_options[0][shipping_rate_data][delivery_estimate][maximum][value]": "12",
 			"metadata[merch_sku]": sel.sku,
-			success_url: `${origin}/?shop=thanks#merch`,
-			cancel_url: `${origin}/#merch`,
+			...(home === "/es/" ? { locale: "es" } : {}),
+			success_url: `${origin}${home}?shop=thanks#merch`,
+			cancel_url: `${origin}${home}#merch`,
 		});
 		log("checkout_created", { sku: sel.sku, quantity });
 		return { status: 200, body: { url: s.url } };
