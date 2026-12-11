@@ -38,6 +38,9 @@ test/index.test.ts       Worker tests (vitest-pool-workers, via SELF.fetch)
   `scripts/es/home.es.json`. After changing the English home page, rerun it; it
   stops and lists any English sentence that has no Spanish yet. Shared scripts
   (`app.js`, `merch.js`, `ref.js`) switch their words when `<html lang="es">`.
+  Shop product words live in `scripts/es/merch.es.json`; the script writes
+  `public/merch-es.js` (loaded only by `/es/`) and fails if a product in
+  `merch.js` has no Spanish.
   The Spanish text is a draft until a Spanish reader checks it.
 
 - **`surfaces.ts` is pure.** Render functions take `RenderCtx` and return

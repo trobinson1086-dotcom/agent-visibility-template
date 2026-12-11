@@ -4,9 +4,11 @@
 // in app.js and is untouched.
 (function(){
 const M='/assets/merch/';
-// Spanish home page (/es/): the shop's buttons and labels are in Spanish.
-// Product names, descriptions and photo descriptions stay English for now.
+// Spanish home page (/es/): buttons and labels via L(), product names,
+// descriptions, sizes and colors via T(). Design names and photo descriptions stay English.
 const ES=document.documentElement.lang==='es',L=(en,es)=>ES?es:en;
+// Product words on the Spanish page come from merch-es.js (only /es/ loads it).
+const T=t=>ES&&window.MERCH_ES&&window.MERCH_ES[t]||t;
 // One image asset: base name, full-size and 720w dimensions (sw=0: one size).
 const img=(name,w,h,sw,sh,alt)=>({name,w,h,sw,sh,alt});
 // Combined collection sheets show white, pink and royal blue side by side in
@@ -211,14 +213,14 @@ function card(p){
 function cardHtml(p,n){
  const [first]=p.colors,[src,w,h]=small(first[2]),m=p.shop;
  const multi=p.colors.length>1;
- const swatches=multi?`<div class="merch-colors" role="group" aria-label="${esc(p.name)} ${L('color','color')}">${p.colors.map((c,i)=>`<button type="button" class="merch-swatch" data-merch="${n}" data-color="${i}" aria-pressed="${i===0}" style="--sw:${c[1]}"><span class="merch-dot" aria-hidden="true"></span>${esc(c[0])}</button>`).join('')}</div>`:'';
- const shown=p.shown||`${L('Shown in','Se muestra en')} ${esc(first[0].toLowerCase())}`;
+ const swatches=multi?`<div class="merch-colors" role="group" aria-label="${esc(T(p.name))} ${L('color','color')}">${p.colors.map((c,i)=>`<button type="button" class="merch-swatch" data-merch="${n}" data-color="${i}" aria-pressed="${i===0}" style="--sw:${c[1]}"><span class="merch-dot" aria-hidden="true"></span>${esc(T(c[0]))}</button>`).join('')}</div>`:'';
+ const shown=p.shown?T(p.shown):`${L('Shown in','Se muestra en')} ${T(first[0]).toLowerCase()}`;
  return `<article class="merch-card${p.wide?' merch-card-wide':''}" id="merch-item-${n}">
  <div class="merch-art"><img src="${src}" srcset="${srcset(first[2])}" sizes="(max-width:700px) 92vw, ${p.wide?'1100px':'560px'}" width="${w}" height="${h}" alt="${esc(first[2].alt)}" loading="lazy" decoding="async"></div>
- <div class="merch-body"><span class="merch-badge">${m?L('NOW AVAILABLE','YA DISPONIBLE'):L('COMING SOON','MUY PRONTO')}</span><h4>${esc(p.name)}</h4><p>${esc(p.desc)}</p>
+ <div class="merch-body"><span class="merch-badge">${m?L('NOW AVAILABLE','YA DISPONIBLE'):L('COMING SOON','MUY PRONTO')}</span><h4>${esc(T(p.name))}</h4><p>${esc(T(p.desc))}</p>
  ${swatches}<p class="merch-shown" aria-live="polite">${esc(shown)}</p>
  ${m?buyHtml(p,n):`<dl class="merch-facts"><div><dt>${L('Price','Precio')}</dt><dd>${L('To be announced','Por anunciar')}</dd></div><div><dt>${L('Sizes &amp; materials','Tallas y materiales')}</dt><dd>${L('To be announced','Por anunciar')}</dd></div></dl>
- <div class="merch-actions"><button type="button" class="merch-explore" data-gallery="${n}" aria-label="${L('Explore the design','Ver el diseño')}: ${esc(p.name)}">${L('EXPLORE THE DESIGN','VER EL DISEÑO')}</button><button type="button" class="merch-checkout" disabled aria-label="${L('Checkout coming soon','Pago muy pronto')}: ${esc(p.name)}">${L('CHECKOUT COMING SOON','PAGO MUY PRONTO')}</button></div>`}</div>
+ <div class="merch-actions"><button type="button" class="merch-explore" data-gallery="${n}" aria-label="${L('Explore the design','Ver el diseño')}: ${esc(T(p.name))}">${L('EXPLORE THE DESIGN','VER EL DISEÑO')}</button><button type="button" class="merch-checkout" disabled aria-label="${L('Checkout coming soon','Pago muy pronto')}: ${esc(T(p.name))}">${L('CHECKOUT COMING SOON','PAGO MUY PRONTO')}</button></div>`}</div>
 </article>`;
 }
 const opts=(a,f)=>a.map(v=>`<option value="${esc(v)}">${esc(f(v))}</option>`).join('');
@@ -227,11 +229,11 @@ const colorSizes=p=>p.shop.colors[p.active||0].sizes;
 const where=(m,d)=>m.key==='HAT'?'front + back':m.key==='DADHAT'?'front':['STICKER','POSTER','PUZZLE','BOTTLE','PILLOW','COLORPILLOW','LUMBAR','BLANKET','SOCKS','BACKPACK','DRAWSTRING','NOTEBOOK','LEGGINGS','BEANIE','ORNAMENT'].includes(m.key)?'':TWO_SIDED.has(d.key)?(m.key==='MUG'?'both sides':'front + back'):(m.key==='MUG'?'one side':'front only');
 function buyHtml(p,n){
  const m=p.shop,size=colorSizes(p)[0],one=m.sizes.length===1;
- return `${m.designs.length>1?`<p class="merch-design-note">${m.designs.length} ${L('designs to choose from','diseños para elegir')}</p>`:''}${m.designs.length>MAX_DESIGN_BUTTONS?`<label class="merch-design-list">${L('Design','Diseño')} <select class="merch-design-select" data-merch="${n}">${m.designs.map((d,i)=>`<option value="${i}"${i===(p.design||0)?' selected':''}>${esc(DESIGN_TITLE[d.key]||d.label)}</option>`).join('')}</select></label>`:''}<div class="merch-designs"${m.designs.length>MAX_DESIGN_BUTTONS||m.designs.length===1?' hidden':''} role="group" aria-label="${esc(p.name)} ${L('design','diseño')}">${m.designs.map((d,i)=>`<button type="button" class="merch-design" data-merch="${n}" data-design="${i}" aria-pressed="${i===(p.design||0)}"><b>${esc(DESIGN_TITLE[d.key]||d.label)}</b><span>${where(m,d)?`${esc(where(m,d))} · `:''}${['STICKER','POSTER','PUZZLE','PILLOW','COLORPILLOW','BLANKET'].includes(m.key)?L('from ','desde '):''}${money(d.priceCents)}</span></button>`).join('')}</div>
- <dl class="merch-facts"><div><dt>${L('Price','Precio')}</dt><dd class="merch-price">${money(unit(p,size))}</dd></div><div><dt>${L('Sizes &amp; materials','Tallas y materiales')}</dt><dd>${esc(p.facts)}</dd></div></dl>
+ return `${m.designs.length>1?`<p class="merch-design-note">${m.designs.length} ${L('designs to choose from','diseños para elegir')}</p>`:''}${m.designs.length>MAX_DESIGN_BUTTONS?`<label class="merch-design-list">${L('Design','Diseño')} <select class="merch-design-select" data-merch="${n}">${m.designs.map((d,i)=>`<option value="${i}"${i===(p.design||0)?' selected':''}>${esc(DESIGN_TITLE[d.key]||d.label)}</option>`).join('')}</select></label>`:''}<div class="merch-designs"${m.designs.length>MAX_DESIGN_BUTTONS||m.designs.length===1?' hidden':''} role="group" aria-label="${esc(T(p.name))} ${L('design','diseño')}">${m.designs.map((d,i)=>`<button type="button" class="merch-design" data-merch="${n}" data-design="${i}" aria-pressed="${i===(p.design||0)}"><b>${esc(DESIGN_TITLE[d.key]||d.label)}</b><span>${where(m,d)?`${esc(where(m,d))} · `:''}${['STICKER','POSTER','PUZZLE','PILLOW','COLORPILLOW','BLANKET'].includes(m.key)?L('from ','desde '):''}${money(d.priceCents)}</span></button>`).join('')}</div>
+ <dl class="merch-facts"><div><dt>${L('Price','Precio')}</dt><dd class="merch-price">${money(unit(p,size))}</dd></div><div><dt>${L('Sizes &amp; materials','Tallas y materiales')}</dt><dd>${esc(T(p.facts))}</dd></div></dl>
  <div class="merch-buy">${one?'':`<label>${L('Size','Talla')} <select class="merch-size" data-merch="${n}">${opts(colorSizes(p),v=>sizeLabel(m,v))}</select></label>`}<label>${L('Quantity','Cantidad')} <select class="merch-qty" data-merch="${n}">${opts(Array.from({length:m.maxQuantity},(_,i)=>String(i+1)),v=>v)}</select></label></div>
  <p class="merch-ship">${L('Shipping','Envío')} ${money(m.shipping.firstCents)}${m.shipping.additionalCents?L(`, plus ${money(m.shipping.additionalCents)} for each extra item`,`, más ${money(m.shipping.additionalCents)} por cada artículo extra`):''} · ${L('US only · printed to order, ships in about 1–2 weeks','solo EE. UU. · se imprime por pedido y se envía en 1 a 2 semanas aproximadamente')}</p>
- <div class="merch-actions"><button type="button" class="merch-explore" data-gallery="${n}" aria-label="${L('See photos','Ver fotos')}: ${esc(p.name)}">${L('SEE PHOTOS','VER FOTOS')}</button><button type="button" class="merch-buy-now" data-buy="${n}" aria-label="${L('Buy now','Comprar ahora')}: ${esc(p.name)}">${L('BUY NOW','COMPRAR AHORA')}</button></div>
+ <div class="merch-actions"><button type="button" class="merch-explore" data-gallery="${n}" aria-label="${L('See photos','Ver fotos')}: ${esc(T(p.name))}">${L('SEE PHOTOS','VER FOTOS')}</button><button type="button" class="merch-buy-now" data-buy="${n}" aria-label="${L('Buy now','Comprar ahora')}: ${esc(T(p.name))}">${L('BUY NOW','COMPRAR AHORA')}</button></div>
  <p class="merch-error" role="alert" hidden></p>`;
 }
 // Lifestyle photos of the collection, shown under each category heading.
@@ -313,7 +315,7 @@ root.addEventListener('click',e=>{
  const p=products[+b.dataset.merch],c=p.colors[+b.dataset.color],cardEl=b.closest('.merch-card'),im=cardEl.querySelector('.merch-art img'),[src,w,h]=small(c[2]);
  im.src=src;im.srcset=srcset(c[2]);im.width=w;im.height=h;im.alt=c[2].alt;
  cardEl.querySelectorAll('.merch-swatch').forEach(s=>s.setAttribute('aria-pressed',String(s===b)));
- cardEl.querySelector('.merch-shown').textContent=L('Shown in ','Se muestra en ')+c[0].toLowerCase();
+ cardEl.querySelector('.merch-shown').textContent=L('Shown in ','Se muestra en ')+T(c[0]).toLowerCase();
  p.active=+b.dataset.color;
  const sizeSel=p.shop&&cardEl.querySelector('.merch-size');
  if(sizeSel){ // keep the chosen size if this color has it
@@ -336,15 +338,15 @@ function show(i){
 }
 function open(p,from){
  const start=p.active||0,ordered=p.colors.slice(start).concat(p.colors.slice(0,start));
- slides=(p.lead?[{img:p.lead,label:`${p.name} — on a model (white)`}]:[]).concat(ordered.map(c=>({img:c[2],label:p.sheet?`${p.name} — full collection`:`${p.name} — ${c[0]}`}))).concat((p.extra||[]).map(x=>({img:x,label:`${p.name} — detail views`})));
+ slides=(p.lead?[{img:p.lead,label:`${T(p.name)} — ${L('on a model (white)','en modelo (blanco)')}`}]:[]).concat(ordered.map(c=>({img:c[2],label:p.sheet?`${T(p.name)} — ${L('full collection','colección completa')}`:`${T(p.name)} — ${T(c[0])}`}))).concat((p.extra||[]).map(x=>({img:x,label:`${T(p.name)} — ${L('detail views','detalles')}`})));
  // Girls' sweatshirt: her full photo in the chosen colour and design.
- if(p.imgBase==='girlssweatshirt'){const c=p.colors[p.active||0][2].name.replace('shop-girlssweatshirt-','');slides.splice(1,0,{img:img(`shop-girlssweatshirt-full-${c}`,900,946,0,0,`A smiling girl in the ${p.name} with the ${DESIGN_TITLE[design(p).key]} design`),label:`${p.name} — on a model`})}
+ if(p.imgBase==='girlssweatshirt'){const c=p.colors[p.active||0][2].name.replace('shop-girlssweatshirt-','');slides.splice(1,0,{img:img(`shop-girlssweatshirt-full-${c}`,900,946,0,0,`A smiling girl in the ${p.name} with the ${DESIGN_TITLE[design(p).key]} design`),label:`${T(p.name)} — ${L('on a model','en modelo')}`})}
  // Girls' long sleeve: her full-length photo in the chosen colour and design.
- if(p.imgBase==='girlslongsleeve'){const c=p.colors[p.active||0][2].name.replace('shop-girlslongsleeve-','');slides.splice(1,0,{img:img(`shop-girlslongsleeve-full-${c}`,900,1350,0,0,`A smiling girl on the beach in the ${p.name} with the ${DESIGN_TITLE[design(p).key]} design`),label:`${p.name} — full length`})}
+ if(p.imgBase==='girlslongsleeve'){const c=p.colors[p.active||0][2].name.replace('shop-girlslongsleeve-','');slides.splice(1,0,{img:img(`shop-girlslongsleeve-full-${c}`,900,1350,0,0,`A smiling girl on the beach in the ${p.name} with the ${DESIGN_TITLE[design(p).key]} design`),label:`${T(p.name)} — ${L('full length','de cuerpo entero')}`})}
  // Girls' tee: per design, the full beach photo and an artwork close-up.
  const gs=p.imgBase==='girlstee'&&p.colors[0][2].name.replace('shop-girlstee-white-','');
- if(gs)slides=slides.concat([{img:img(`shop-girlstee-beach-${gs}`,900,1344,0,0,`A smiling girl on the beach in the white ${p.name} with the ${DESIGN_TITLE[design(p).key]} design`),label:`${p.name} — on the beach`},{img:img(`shop-girlstee-art-${gs}`,1400,700,0,0,`Close-up of the ${DESIGN_TITLE[design(p).key]} artwork`),label:`${p.name} — the artwork`}]);
- opener=from;gTitle.textContent=p.name;show(0);
+ if(gs)slides=slides.concat([{img:img(`shop-girlstee-beach-${gs}`,900,1344,0,0,`A smiling girl on the beach in the white ${p.name} with the ${DESIGN_TITLE[design(p).key]} design`),label:`${T(p.name)} — ${L('on the beach','en la playa')}`},{img:img(`shop-girlstee-art-${gs}`,1400,700,0,0,`Close-up of the ${DESIGN_TITLE[design(p).key]} artwork`),label:`${T(p.name)} — ${L('the artwork','el dibujo')}`}]);
+ opener=from;gTitle.textContent=T(p.name);show(0);
  if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
  dlg.querySelector('.mg-close').focus();
 }
