@@ -15,12 +15,6 @@ function card(b){
 Object.entries(SHELVES).forEach(([shelf,id])=>{const el=document.getElementById(id);if(el)el.innerHTML=BOOKS.filter(b=>b.shelf===shelf).map(card).join('')});
 document.addEventListener('click',e=>{if(e.target.matches('[data-placeholder]'))alert(ES_PAGE?'¡Muy pronto! Para pedirlo ahora, escribe a orders@squishman.com y te ayudamos.':'Coming soon! To order now, email orders@squishman.com and we will help you.')});
 
-const modal=document.getElementById('productModal');
-document.addEventListener('click',e=>{
- const d=e.target.closest('[data-product]');
- if(d){const c=d.closest('.card');document.getElementById('modalCover').src=c.querySelector('img').src;document.getElementById('modalTitle').textContent=c.querySelector('h3').textContent;document.getElementById('modalPrice').textContent=c.querySelector('.price').textContent;const live=c.querySelector('.buy-link');const mb=document.getElementById('modalBuy');if(live){mb.href=live.href;mb.textContent=ES_PAGE?'COMPRAR AHORA':'BUY NOW';mb.target='_blank'}else{mb.removeAttribute('href');mb.textContent=ES_PAGE?'PAGO MUY PRONTO':'CHECKOUT COMING SOON';mb.removeAttribute('target')}modal.classList.add('open');modal.setAttribute('aria-hidden','false')}
- if(e.target.matches('.modalclose')||e.target===modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
-});
 
 // Featured YouTube video: show the thumbnail until clicked, then load the player.
 document.querySelectorAll('.yt-facade').forEach(btn=>btn.addEventListener('click',()=>{
